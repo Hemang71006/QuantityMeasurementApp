@@ -6,6 +6,40 @@ The application demonstrates Object-Oriented Programming, Generics, Enums, SOLID
 
 ---
 
+## Table of Contents
+
+- [Project Information](#project-information)
+- [Project Objectives](#project-objectives)
+- [Use Case Progression](#use-case-progression)
+  - [UC1 – Feet Measurement Equality](#uc1--feet-measurement-equality)
+  - [UC2 – Feet and Inches Measurement Equality](#uc2--feet-and-inches-measurement-equality)
+  - [UC3 – Generic Quantity Length (DRY)](#uc3--generic-quantity-length-dry)
+  - [UC4 – Extended Length Unit Support](#uc4--extended-length-unit-support)
+  - [UC5 – Unit Conversion Operation](#uc5--unit-conversion-operation)
+  - [UC6 – Addition of Measurements](#uc6--addition-of-measurements)
+  - [UC7 – Addition with Target Unit Specification](#uc7--addition-with-target-unit-specification)
+  - [UC8 – Standalone Length Unit Enum](#uc8--standalone-length-unit-enum)
+  - [UC9 – Weight Measurement](#uc9--weight-measurement)
+  - [UC10 – Generic Quantity Class with Unit Interface for Multi-Category Support](#uc10--generic-quantity-class-with-unit-interface-for-multi-category-support)
+  - [UC11 – Volume Measurement](#uc11--volume-measurement)
+  - [UC12 – Subtraction and Division Operations on Quantity Measurements](#uc12--subtraction-and-division-operations-on-quantity-measurements)
+  - [UC13 – Centralized Arithmetic Logic to Enforce DRY in Quantity Operations](#uc13--centralized-arithmetic-logic-to-enforce-dry-in-quantity-operations)
+  - [UC14 – Temperature Measurement with Selective Arithmetic Support and IMeasurable Refactoring](#uc14--temperature-measurement-with-selective-arithmetic-support-and-imeasurable-refactoring)
+  - [UC15 – N-Tier Architecture Refactoring for Quantity Measurement Application](#uc15--n-tier-architecture-refactoring-for-quantity-measurement-application)
+  - [UC16 – Database Integration with JDBC for Quantity Measurement Persistence](#uc16--database-integration-with-jdbc-for-quantity-measurement-persistence)
+  - [UC17 – Spring Framework Integration: REST Services and JPA for Quantity Measurement](#uc17--spring-framework-integration-rest-services-and-jpa-for-quantity-measurement)
+- [Technology Stack](#technology-stack)
+- [Architecture](#architecture)
+- [REST API Reference](#rest-api-reference)
+- [API Documentation and Monitoring](#api-documentation-and-monitoring)
+- [Getting Started](#getting-started)
+- [Testing](#testing)
+- [Git Workflow](#git-workflow)
+- [Learning Outcomes](#learning-outcomes)
+- [Author](#author)
+
+---
+
 ## Project Information
 
 | Detail | Description |
@@ -514,7 +548,7 @@ Testing includes:
 - Application context loading.
 - API history and count operations.
 
-**Latest UC17 verification:** `mvn clean test` completed successfully with 360 tests, 0 failures, 0 errors, and 0 skipped tests.
+**Latest verification:** `mvn clean test` completed successfully with 288 tests, 0 failures, 0 errors, and 0 skipped tests.
 
 # Git Workflow
 
@@ -568,5 +602,3 @@ Through UC1–UC17, this project demonstrates practical implementation of:
 GitHub: [Hemang71006](https://github.com/Hemang71006)
 
 Repository: [QuantityMeasurementApp](https://github.com/Hemang71006/QuantityMeasurementApp)
-
-**BridgeLabz Java Training – Quantity Measurement Application (UC1–UC17)**
