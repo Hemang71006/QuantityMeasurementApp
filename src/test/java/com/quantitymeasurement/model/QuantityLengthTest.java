@@ -191,4 +191,68 @@ class QuantityLengthTest {
         assertEquals(feet, inches);
         assertEquals(feet.hashCode(), inches.hashCode());
     }
+
+    // Tests addition of two feet measurements in the first operand's unit.
+    @Test
+    void givenTwoFeetMeasurements_whenAdded_shouldReturnThreeFeet() {
+
+        QuantityLength first = new QuantityLength(1.0, LengthUnit.FEET);
+        QuantityLength second = new QuantityLength(2.0, LengthUnit.FEET);
+
+        QuantityLength result = QuantityLength.add(first, second);
+
+        assertEquals(3.0, result.getValue(), 1e-9);
+        assertEquals(LengthUnit.FEET, result.getUnit());
+    }
+
+    // Tests cross-unit addition where feet are the first operand.
+    @Test
+    void givenFeetAndTwelveInches_whenAdded_shouldReturnTwoFeet() {
+
+        QuantityLength first = new QuantityLength(1.0, LengthUnit.FEET);
+        QuantityLength second = new QuantityLength(12.0, LengthUnit.INCHES);
+
+        QuantityLength result = first.add(second);
+
+        assertEquals(2.0, result.getValue(), 1e-9);
+        assertEquals(LengthUnit.FEET, result.getUnit());
+    }
+
+    // Tests cross-unit addition where inches are the first operand.
+    @Test
+    void givenTwelveInchesAndOneFoot_whenAdded_shouldReturnTwentyFourInches() {
+
+        QuantityLength first = new QuantityLength(12.0, LengthUnit.INCHES);
+        QuantityLength second = new QuantityLength(1.0, LengthUnit.FEET);
+
+        QuantityLength result = QuantityLength.add(first, second);
+
+        assertEquals(24.0, result.getValue(), 1e-9);
+        assertEquals(LengthUnit.INCHES, result.getUnit());
+    }
+
+    // Tests the raw-value addition overload.
+    @Test
+    void givenRawValues_whenAdded_shouldReturnResultInFirstUnit() {
+
+        QuantityLength result = QuantityLength.add(
+                1.0, LengthUnit.YARDS,
+                3.0, LengthUnit.FEET
+        );
+
+        assertEquals(2.0, result.getValue(), 1e-9);
+        assertEquals(LengthUnit.YARDS, result.getUnit());
+    }
+
+    // Tests that a null second operand is rejected.
+    @Test
+    void givenNullSecondOperand_whenAdded_shouldThrowException() {
+
+        QuantityLength first = new QuantityLength(1.0, LengthUnit.FEET);
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> QuantityLength.add(first, null)
+        );
+    }
 }
