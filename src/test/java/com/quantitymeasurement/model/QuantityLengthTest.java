@@ -191,4 +191,74 @@ class QuantityLengthTest {
         assertEquals(feet, inches);
         assertEquals(feet.hashCode(), inches.hashCode());
     }
+
+    // Tests addition with an explicit inches target unit.
+    @Test
+    void givenFeetAndInches_whenAddedInInches_shouldReturnTwentyFourInches() {
+
+        QuantityLength result = QuantityLength.add(
+                new QuantityLength(1.0, LengthUnit.FEET),
+                new QuantityLength(12.0, LengthUnit.INCHES),
+                LengthUnit.INCHES
+        );
+
+        assertEquals(24.0, result.getValue(), 1e-9);
+        assertEquals(LengthUnit.INCHES, result.getUnit());
+    }
+
+    // Tests addition with yards as the target unit.
+    @Test
+    void givenFeetAndInches_whenAddedInYards_shouldReturnTwoThirdsYard() {
+
+        QuantityLength result = QuantityLength.add(
+                new QuantityLength(1.0, LengthUnit.FEET),
+                new QuantityLength(12.0, LengthUnit.INCHES),
+                LengthUnit.YARDS
+        );
+
+        assertEquals(2.0 / 3.0, result.getValue(), 1e-9);
+        assertEquals(LengthUnit.YARDS, result.getUnit());
+    }
+
+    // Tests the raw five-argument addition overload.
+    @Test
+    void givenRawValues_whenAddedWithTarget_shouldReturnTargetUnitResult() {
+
+        QuantityLength result = QuantityLength.add(
+                1.0, LengthUnit.FEET,
+                12.0, LengthUnit.INCHES,
+                LengthUnit.INCHES
+        );
+
+        assertEquals(24.0, result.getValue(), 1e-9);
+        assertEquals(LengthUnit.INCHES, result.getUnit());
+    }
+
+    // Tests that a null target unit is rejected.
+    @Test
+    void givenNullTargetUnit_whenAdded_shouldThrowException() {
+
+        QuantityLength first = new QuantityLength(1.0, LengthUnit.FEET);
+        QuantityLength second = new QuantityLength(1.0, LengthUnit.FEET);
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> QuantityLength.add(first, second, null)
+        );
+    }
+
+    // Tests overflow handling when a target unit is supplied.
+    @Test
+    void givenOverflowingMeasurements_whenAddedWithTarget_shouldThrowException() {
+
+        QuantityLength first =
+                new QuantityLength(Double.MAX_VALUE, LengthUnit.FEET);
+        QuantityLength second =
+                new QuantityLength(Double.MAX_VALUE, LengthUnit.FEET);
+
+        assertThrows(
+                ArithmeticException.class,
+                () -> QuantityLength.add(first, second, LengthUnit.FEET)
+        );
+    }
 }
