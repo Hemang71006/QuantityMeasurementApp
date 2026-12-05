@@ -191,4 +191,70 @@ class QuantityLengthTest {
         assertEquals(feet, inches);
         assertEquals(feet.hashCode(), inches.hashCode());
     }
+
+    // Tests static conversion from feet to inches.
+    @Test
+    void givenFeet_whenConvertedToInches_shouldReturnTwelveInches() {
+
+        assertEquals(
+                12.0,
+                QuantityLength.convert(
+                        1.0, LengthUnit.FEET, LengthUnit.INCHES
+                ),
+                1e-9
+        );
+    }
+
+    // Tests conversion from yards to feet.
+    @Test
+    void givenOneYard_whenConvertedToFeet_shouldReturnThreeFeet() {
+
+        assertEquals(
+                3.0,
+                QuantityLength.convert(
+                        1.0, LengthUnit.YARDS, LengthUnit.FEET
+                ),
+                1e-9
+        );
+    }
+
+    // Tests addition of two measurements in the first operand's unit.
+    @Test
+    void givenFeetAndInches_whenAdded_shouldReturnTwoFeet() {
+
+        QuantityLength result = QuantityLength.add(
+                new QuantityLength(1.0, LengthUnit.FEET),
+                new QuantityLength(12.0, LengthUnit.INCHES)
+        );
+
+        assertEquals(2.0, result.getValue(), 1e-9);
+        assertEquals(LengthUnit.FEET, result.getUnit());
+    }
+
+    // Tests addition with an explicit target unit.
+    @Test
+    void givenFeetAndInches_whenAddedInInches_shouldReturnTwentyFourInches() {
+
+        QuantityLength result = QuantityLength.add(
+                new QuantityLength(1.0, LengthUnit.FEET),
+                new QuantityLength(12.0, LengthUnit.INCHES),
+                LengthUnit.INCHES
+        );
+
+        assertEquals(24.0, result.getValue(), 1e-9);
+        assertEquals(LengthUnit.INCHES, result.getUnit());
+    }
+
+    // Tests that a null target unit is rejected.
+    @Test
+    void givenNullTargetUnit_whenAdded_shouldThrowException() {
+
+        QuantityLength first = new QuantityLength(1.0, LengthUnit.FEET);
+        QuantityLength second = new QuantityLength(1.0, LengthUnit.FEET);
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> QuantityLength.add(first, second, null)
+        );
+    }
 }
