@@ -179,4 +179,66 @@ class QuantityTest {
                 () -> feet.convertTo(null)
         );
     }
+
+    // Tests same-category subtraction in the first operand's unit.
+    @Test
+    void givenFeetQuantities_whenSubtracted_shouldReturnDifferenceInFeet() {
+
+        Quantity<LengthUnit> first = new Quantity<>(10.0, LengthUnit.FEET);
+        Quantity<LengthUnit> second = new Quantity<>(6.0, LengthUnit.INCHES);
+
+        Quantity<LengthUnit> result = first.subtract(second);
+
+        assertEquals(9.5, result.getValue(), 1e-9);
+        assertEquals(LengthUnit.FEET, result.getUnit());
+    }
+
+    // Tests subtraction with an explicit target unit.
+    @Test
+    void givenFeetAndInches_whenSubtractedWithInchesTarget_shouldReturnInches() {
+
+        Quantity<LengthUnit> first = new Quantity<>(10.0, LengthUnit.FEET);
+        Quantity<LengthUnit> second = new Quantity<>(6.0, LengthUnit.INCHES);
+
+        Quantity<LengthUnit> result =
+                first.subtract(second, LengthUnit.INCHES);
+
+        assertEquals(114.0, result.getValue(), 1e-9);
+        assertEquals(LengthUnit.INCHES, result.getUnit());
+    }
+
+    // Tests division of two quantities of the same category.
+    @Test
+    void givenTwoLengthQuantities_whenDivided_shouldReturnDimensionlessRatio() {
+
+        Quantity<LengthUnit> first = new Quantity<>(6.0, LengthUnit.FEET);
+        Quantity<LengthUnit> second = new Quantity<>(2.0, LengthUnit.FEET);
+
+        assertEquals(3.0, first.divide(second), 1e-9);
+    }
+
+    // Tests that division by a zero quantity is rejected.
+    @Test
+    void givenZeroDivisor_whenDivided_shouldThrowException() {
+
+        Quantity<LengthUnit> first = new Quantity<>(5.0, LengthUnit.FEET);
+        Quantity<LengthUnit> second = new Quantity<>(0.0, LengthUnit.INCHES);
+
+        assertThrows(
+                ArithmeticException.class,
+                () -> first.divide(second)
+        );
+    }
+
+    // Tests that subtraction rejects a null operand.
+    @Test
+    void givenNullOperand_whenSubtracted_shouldThrowException() {
+
+        Quantity<LengthUnit> length = new Quantity<>(5.0, LengthUnit.FEET);
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> length.subtract(null)
+        );
+    }
 }

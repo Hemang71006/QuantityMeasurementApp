@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class QuantityVolumeTest {
+class VolumeUnitTest {
 
     private static final double EPSILON = 1e-6;
 
