@@ -1,5 +1,4 @@
-
-package com.quantitymeasurement;
+package com.quantitymeasurement.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
@@ -14,7 +13,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/*
+/**
  * Project Name : Quantity Measurement App
  * Module : UC17 - Spring Boot Integration
  * Author : Hemang

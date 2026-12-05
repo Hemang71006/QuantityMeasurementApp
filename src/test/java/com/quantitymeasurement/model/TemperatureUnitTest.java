@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class TemperatureMeasurementTest {
+class TemperatureUnitTest {
 
     private static final double DELTA = 1e-9;
 
