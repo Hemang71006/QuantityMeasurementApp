@@ -191,4 +191,67 @@ class QuantityLengthTest {
         assertEquals(feet, inches);
         assertEquals(feet.hashCode(), inches.hashCode());
     }
+
+    // Tests conversion from feet to inches through the static API.
+    @Test
+    void givenFeet_whenConvertedToInches_shouldReturnTwelveInches() {
+
+        assertEquals(
+                12.0,
+                QuantityLength.convert(
+                        1.0, LengthUnit.FEET, LengthUnit.INCHES
+                ),
+                1e-6
+        );
+    }
+
+    // Tests conversion from inches to feet through the static API.
+    @Test
+    void givenTwentyFourInches_whenConvertedToFeet_shouldReturnTwoFeet() {
+
+        assertEquals(
+                2.0,
+                QuantityLength.convert(
+                        24.0, LengthUnit.INCHES, LengthUnit.FEET
+                ),
+                1e-6
+        );
+    }
+
+    // Tests conversion from yards to inches through the static API.
+    @Test
+    void givenOneYard_whenConvertedToInches_shouldReturnThirtySixInches() {
+
+        assertEquals(
+                36.0,
+                QuantityLength.convert(
+                        1.0, LengthUnit.YARDS, LengthUnit.INCHES
+                ),
+                1e-6
+        );
+    }
+
+    // Tests that an instance conversion returns a new object in the target unit.
+    @Test
+    void givenMeasurement_whenConverted_shouldReturnNewTargetMeasurement() {
+
+        QuantityLength original = new QuantityLength(3.0, LengthUnit.YARDS);
+        QuantityLength converted = original.convertTo(LengthUnit.FEET);
+
+        assertEquals(9.0, converted.getValue(), 1e-6);
+        assertEquals(LengthUnit.FEET, converted.getUnit());
+        assertNotSame(original, converted);
+    }
+
+    // Tests that a null target unit is rejected by instance conversion.
+    @Test
+    void givenNullTargetUnit_whenConverted_shouldThrowException() {
+
+        QuantityLength measurement = new QuantityLength(1.0, LengthUnit.FEET);
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> measurement.convertTo(null)
+        );
+    }
 }
