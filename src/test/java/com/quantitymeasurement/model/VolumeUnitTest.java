@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * Description : Verifies that a new measurement category reuses generic Quantity.
  */
 
-class QuantityVolumeTest {
+class VolumeUnitTest {
 
     // Tests that volume units implement the common measurable interface.
     @Test
